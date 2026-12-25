@@ -5,7 +5,7 @@ TARGET="${1:-any}"
 gawk -v target="$TARGET" '
 BEGIN {
   f = 0
-  f = or(f, lshift(11, 30))
+  f = or(f, lshift(3, 30))
   f = or(f, lshift(14, 26))
   f = or(f, lshift(11, 22))
   f = or(f, lshift(1,  20))
@@ -13,6 +13,7 @@ BEGIN {
   f = or(f, lshift(10, 12))
   f = or(f, lshift(13, 8))
   f = or(f, 150)
+  f = int(f) % 4294967296
 
   hex = sprintf("%X", f); while (length(hex) < 8) hex = "0" hex
   bin = ""

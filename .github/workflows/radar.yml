@@ -23,8 +23,6 @@ jobs:
           mkdir -p dist
           cp dashboard.html dist/index.html
           cp kiblast-schema.json dist/kiblast-schema.json
-          cp kiblast-schema.json dist/kiblast-schema.json
-          cp kiblast-schema.json dist/kiblast-schema.json
           gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" \
             --jq '{resources: [.tree[] | select(.type=="blob")
                     | {name:.path,
