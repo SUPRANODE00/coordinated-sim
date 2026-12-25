@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ki-blast ALife interrupt frame",
+  "type": "object",
+  "bitfield": {
+    "width": 32,
+    "bit_numbering": "bit 0 = MSB (leftmost)",
+    "fields": [
+      { "name": "TRIG_MODE",        "bits": "0-1",   "value": "11",         "metaphor": "spontaneous / unscheduled recall interrupt" },
+      { "name": "THERMAL_DELTA",    "bits": "2-5",   "value": "1110",       "metaphor": "high-slope instant thermal spike (hot-flash)" },
+      { "name": "POLARITY_IMPULSE", "bits": "6-9",   "value": "1011",       "metaphor": "electronegative transient / shock-like edge" },
+      { "name": "LATERALITY",       "bits": "10-11", "value": "01",         "metaphor": "left-biased channel (00=none,01=left,10=right,11=bilateral)" },
+      { "name": "PARESTHESIA_RATE", "bits": "12-15", "value": "1100",       "metaphor": "high-frequency tingling burst" },
+      { "name": "DAMPING_MASK",     "bits": "16-19", "value": "1010",       "metaphor": "partial signal attenuation (numbing gate)" },
+      { "name": "AUTO_OVERRIDE",    "bits": "20-23", "value": "1101",       "metaphor": "autonomous routing (bypasses top-down suppression)" },
+      { "name": "MEM_PTR_HASH",     "bits": "24-31", "value": "10010110",   "metaphor": "compressed episodic-trace address" }
+    ],
+    "wire": {
+      "binary": "11111010110111001010110110010110",
+      "hex":    "0xFADCAD96",
+      "nibbles":"1111 1010 1101 1100 1010 1101 1001 0110"
+    }
+  },
+  "example_packet": {
+    "frame_id": "ALIFE-IRQ-0XFADCAD96",
+    "recall_type": "spontaneous_instant_flashback",
+    "interrupt": {
+      "priority": "NMI_LIKE",
+      "preempts_baseline_loop": true,
+      "autonomy_gate": "OPEN_UNSUPPRESSED"
+    },
+    "channels": {
+      "thermal_transient":    { "bits": "1110", "polarity": "exothermic_spike" },
+      "electronegative_edge": { "bits": "1011", "dv_dt": "sharp_negative" },
+      "spatial_bias":         { "bits": "01",   "side": "left" },
+      "oscillation_tingle":   { "bits": "1100", "regime": "burst" },
+      "gain_attenuation":     { "bits": "1010", "effect": "localized_numb_mask" }
+    },
+    "memory_link": {
+      "trace_hash_bits": "10010110",
+      "rehydration": "zero_latency_attach"
+    }
+  },
+  "scope_note": "Symbolic/computational schema; does not measure, diagnose, or model real biological or neurological telemetry."
+}

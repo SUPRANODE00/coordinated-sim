@@ -20,7 +20,6 @@
       linear-gradient(160deg,#0a1222 0%,#050810 100%);
     background-attachment:fixed;
   }
-  /* menu bar */
   .menubar{
     position:fixed;top:0;left:0;right:0;height:28px;z-index:10;
     background:rgba(20,30,50,.55);
@@ -32,13 +31,11 @@
   }
   .menubar .brand{color:var(--text);font-weight:600}
   .menubar .clock{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
-  /* desktop */
   .desktop{
     position:fixed;inset:28px 0 0 0;
     display:flex;align-items:center;justify-content:center;
     padding:24px;
   }
-  /* glass window */
   .window{
     width:min(92vw,720px);
     border-radius:14px;
@@ -60,15 +57,11 @@
   .dot.r{background:#ff5f57}
   .dot.y{background:#febc2e}
   .dot.g{background:#28c840}
-  .title{
-    flex:1;text-align:center;font-size:13px;color:var(--dim);
-    margin-right:52px;
-  }
+  .title{flex:1;text-align:center;font-size:13px;color:var(--dim);margin-right:52px}
   .content{
     padding:26px 22px 22px;
     display:flex;flex-direction:column;align-items:center;gap:14px;
   }
-  /* radar */
   .radar{
     width:min(62vw,360px);aspect-ratio:1/1;border-radius:50%;
     position:relative;overflow:hidden;
@@ -90,13 +83,50 @@
     fill:#8fd9ff;
     filter:drop-shadow(0 0 6px #4ab);
     animation:pulse 2.4s ease-in-out infinite;
+    cursor:pointer;
+    transition:r .15s,filter .15s;
   }
+  .blip:hover{ r:3.6; filter:drop-shadow(0 0 12px #6cf); }
   @keyframes pulse{50%{opacity:.45}}
   .caption{
     font-size:11px;color:var(--dim);letter-spacing:.14em;
     text-transform:uppercase;
   }
   .caption b{color:var(--text);font-weight:500}
+  /* ki-blast burst */
+  .kiblast-burst{
+    position:fixed;width:16px;height:16px;border-radius:50%;
+    background:radial-gradient(circle,#fff,#6cf 40%,transparent 70%);
+    transform:translate(-50%,-50%);
+    animation:burst .7s ease-out forwards;
+    pointer-events:none;z-index:150;
+    box-shadow:0 0 30px 8px rgba(140,220,255,.6);
+  }
+  @keyframes burst{
+    to{transform:translate(-50%,-50%) scale(18);opacity:0}
+  }
+  /* ALife packet overlay */
+  .packet{
+    position:fixed;bottom:18px;right:18px;
+    max-width:min(360px,90vw);max-height:56vh;overflow:auto;
+    padding:12px 14px;
+    background:rgba(10,18,34,.88);
+    border:1px solid rgba(140,220,255,.35);
+    border-radius:10px;
+    font:11px/1.45 ui-monospace,"SF Mono",Menlo,monospace;
+    color:#8fd9ff;white-space:pre;
+    opacity:0;transform:translateY(10px);
+    transition:opacity .25s,transform .25s;
+    pointer-events:none;z-index:200;
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+  }
+  .packet.show{opacity:1;transform:translateY(0)}
+  .packet .frame{
+    color:#cff;font-weight:600;margin-bottom:6px;
+    border-bottom:1px solid rgba(140,220,255,.18);padding-bottom:4px;
+  }
+  .packet .bin{color:#567;font-size:10px;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -125,45 +155,142 @@
           </svg>
           <div class="sweep"></div>
         </div>
-        <div class="caption">potentials · <b id="count">0</b></div>
+        <div class="caption">
+          potentials · <b id="count">0</b> · ki-blasts · <b id="fired">0</b>
+        </div>
       </div>
     </div>
   </div>
 
+  <div class="packet" id="packet"></div>
+
 <script>
 const $ = id => document.getElementById(id);
+const SCENARIO = new URLSearchParams(location.search).get('scenario') || 'radar';
+const state = { fired: 0, resources: [] };
 
-function render(resources){
+/* ---------- 32-bit frame builder (bit 0 = MSB, per schema) ---------- */
+const FIELDS = [
+  { name:'TRIG_MODE',        bits:2, offset:30, value:0b11       },
+  { name:'THERMAL_DELTA',    bits:4, offset:26, value:0b1110     },
+  { name:'POLARITY_IMPULSE', bits:4, offset:22, value:0b1011     },
+  { name:'LATERALITY',       bits:2, offset:20, value:0b01       },
+  { name:'PARESTHESIA_RATE', bits:4, offset:16, value:0b1100     },
+  { name:'DAMPING_MASK',     bits:4, offset:12, value:0b1010     },
+  { name:'AUTO_OVERRIDE',    bits:4, offset:8,  value:0b1101     },
+  { name:'MEM_PTR_HASH',     bits:8, offset:0,  value:0b10010110 },
+];
+
+function buildFrame(overrides = {}) {
+  let f = 0;
+  for (const fld of FIELDS) {
+    const v = (overrides[fld.name] ?? fld.value) & ((1 << fld.bits) - 1);
+    f |= (v << fld.offset);
+  }
+  return f >>> 0;
+}
+
+const hex8 = n => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(8, '0');
+const bin32 = n => (n >>> 0).toString(2).padStart(32, '0');
+const nibbles = n => bin32(n).match(/.{4}/g).join(' ');
+
+function makeALifePacket(frame, target) {
+  const id = `ALIFE-IRQ-${hex8(frame).toUpperCase()}`;
+  return {
+    frame_id: id,
+    recall_type: 'spontaneous_instant_flashback',
+    interrupt: {
+      priority: 'NMI_LIKE',
+      preempts_baseline_loop: true,
+      autonomy_gate: 'OPEN_UNSUPPRESSED'
+    },
+    channels: {
+      thermal_transient:    { bits: '1110', polarity: 'exothermic_spike' },
+      electronegative_edge: { bits: '1011', dv_dt: 'sharp_negative' },
+      spatial_bias:         { bits: '01',   side: 'left' },
+      oscillation_tingle:   { bits: '1100', regime: 'burst' },
+      gain_attenuation:     { bits: '1010', effect: 'localized_numb_mask' }
+    },
+    memory_link: {
+      trace_hash_bits: '10010110',
+      rehydration: 'zero_latency_attach'
+    },
+    target: target?.name ?? null,
+    scenario: SCENARIO,
+    emitted_at: new Date().toISOString()
+  };
+}
+
+/* ---------- render blips (click => ki-blast) ---------- */
+function render(resources) {
+  state.resources = resources;
   const g = $('blips');
   g.innerHTML = '';
   const n = resources.length || 1;
-  resources.forEach((r,i)=>{
-    const angle = (i/n) * Math.PI * 2 - Math.PI / 2;
-    const radius = 36 + Math.min(r.weight || 1, 10) * 5;
-    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    c.setAttribute('cx', (Math.cos(angle) * radius).toFixed(2));
-    c.setAttribute('cy', (Math.sin(angle) * radius).toFixed(2));
+  resources.forEach((r, i) => {
+    const a  = (i / n) * Math.PI * 2 - Math.PI / 2;
+    const rad = 36 + Math.min(r.weight || 1, 10) * 5;
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', (Math.cos(a) * rad).toFixed(2));
+    c.setAttribute('cy', (Math.sin(a) * rad).toFixed(2));
     c.setAttribute('r', 2.6);
     c.setAttribute('class', 'blip');
-    const t = document.createElementNS('http://www.w3.org/2000/svg','title');
-    t.textContent = r.name;
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    t.textContent = r.name + ' — click to fire';
     c.appendChild(t);
+    c.addEventListener('click', ev => fireKiBlast(r, ev));
     g.appendChild(c);
   });
   $('count').textContent = resources.length;
 }
 
+/* ---------- ki-blast emission ---------- */
+function fireKiBlast(resource, ev) {
+  const frame = buildFrame();
+  const packet = makeALifePacket(frame, resource);
+
+  state.fired++;
+  $('fired').textContent = state.fired;
+
+  // visual burst at click
+  const burst = document.createElement('div');
+  burst.className = 'kiblast-burst';
+  burst.style.left = ev.clientX + 'px';
+  burst.style.top  = ev.clientY + 'px';
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 700);
+
+  showPacket(packet, frame);
+  console.debug(packet);
+}
+
+let packetTimer = null;
+function showPacket(packet, frame) {
+  const el = $('packet');
+  el.innerHTML =
+    `<div class="frame">${packet.frame_id}</div>` +
+    `<div class="bin">${nibbles(frame)}</div>` +
+    `<pre>${JSON.stringify(packet, null, 2)}</pre>`;
+  el.classList.add('show');
+  clearTimeout(packetTimer);
+  packetTimer = setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+/* ---------- load resources ---------- */
 fetch('resources.json')
   .then(r => r.json())
   .then(d => render(d.resources || []))
   .catch(() => render([]));
 
-function tick(){
+function tick() {
   $('clock').textContent =
-    new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 tick();
 setInterval(tick, 30000);
+
+/* debug: log the canonical frame on load */
+console.debug('ki-blast frame:', hex8(buildFrame()), bin32(buildFrame()));
 </script>
 </body>
 </html>
