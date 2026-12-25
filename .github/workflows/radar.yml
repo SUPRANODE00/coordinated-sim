@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p dist
-          cp dashboard.html dist/index.html
+          cp index.html dist/index.html
           cp kiblast-schema.json dist/kiblast-schema.json
           cp mario_fire_grid.html dist/mario_fire_grid.html
           cp hardware-map.json dist/hardware-map.json
