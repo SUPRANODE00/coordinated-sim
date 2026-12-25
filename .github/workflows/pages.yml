@@ -1,0 +1,56 @@
+name: pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: assemble site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          for f in home.html index.html mario_fire_grid.html tier.js logo.svg \
+                   kiblast-schema.json hardware-map.json identifiers.json \
+                   discovery.json guild.json interface.json polarity-engine.json \
+                   jammer-sim.json router-agent.json; do
+            [ -f "$f" ] && cp "$f" dist/ || true
+          done
+          [ -f logo.jpg ] && cp logo.jpg dist/logo.jpg || true
+          if [ -f wallpaper.jpg ]; then cp wallpaper.jpg dist/wallpaper.jpg; fi
+          gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" \
+            --jq '{resources: [.tree[] | select(.type=="blob")
+                    | {name:.path,
+                       weight:(((.size // 1000) / 1000) | floor | if .<1 then 1 else . end)}]}' \
+            > dist/resources.json
+          ls -la dist
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
