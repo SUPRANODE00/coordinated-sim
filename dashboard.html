@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlassMac OS — radar potentials</title>
+<style>
+  :root{
+    --glass:rgba(180,220,255,.07);
+    --glass-border:rgba(180,220,255,.18);
+    --text:#cfe9ff; --dim:#7b96b6;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    font-family:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse at 25% 15%,#2a4368 0%,transparent 55%),
+      radial-gradient(ellipse at 80% 85%,#3a2a5e 0%,transparent 55%),
+      linear-gradient(160deg,#0a1222 0%,#050810 100%);
+    background-attachment:fixed;
+  }
+  /* menu bar */
+  .menubar{
+    position:fixed;top:0;left:0;right:0;height:28px;z-index:10;
+    background:rgba(20,30,50,.55);
+    backdrop-filter:blur(22px) saturate(150%);
+    -webkit-backdrop-filter:blur(22px) saturate(150%);
+    border-bottom:1px solid rgba(180,220,255,.12);
+    display:flex;align-items:center;padding:0 14px;gap:18px;
+    font-size:13px;color:var(--dim);
+  }
+  .menubar .brand{color:var(--text);font-weight:600}
+  .menubar .clock{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
+  /* desktop */
+  .desktop{
+    position:fixed;inset:28px 0 0 0;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  /* glass window */
+  .window{
+    width:min(92vw,720px);
+    border-radius:14px;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(32px) saturate(160%);
+    -webkit-backdrop-filter:blur(32px) saturate(160%);
+    box-shadow:
+      0 30px 90px rgba(0,0,0,.55),
+      inset 0 1px 0 rgba(255,255,255,.08);
+    overflow:hidden;
+  }
+  .titlebar{
+    height:36px;display:flex;align-items:center;padding:0 14px;gap:8px;
+    background:rgba(255,255,255,.03);
+    border-bottom:1px solid rgba(180,220,255,.1);
+  }
+  .dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#ff5f57}
+  .dot.y{background:#febc2e}
+  .dot.g{background:#28c840}
+  .title{
+    flex:1;text-align:center;font-size:13px;color:var(--dim);
+    margin-right:52px;
+  }
+  .content{
+    padding:26px 22px 22px;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  /* radar */
+  .radar{
+    width:min(62vw,360px);aspect-ratio:1/1;border-radius:50%;
+    position:relative;overflow:hidden;
+    border:1px solid rgba(120,200,255,.25);
+    background:radial-gradient(circle at center,rgba(40,80,140,.28),rgba(5,10,20,.92));
+    box-shadow:
+      inset 0 0 60px rgba(40,120,200,.18),
+      0 0 44px rgba(60,140,220,.22);
+  }
+  .radar svg{width:100%;height:100%;display:block;position:relative;z-index:2}
+  .sweep{
+    position:absolute;inset:0;z-index:1;
+    background:conic-gradient(from 0deg,
+      transparent 0deg,rgba(140,220,255,.32) 50deg,transparent 62deg);
+    animation:spin 4.2s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .blip{
+    fill:#8fd9ff;
+    filter:drop-shadow(0 0 6px #4ab);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{opacity:.45}}
+  .caption{
+    font-size:11px;color:var(--dim);letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .caption b{color:var(--text);font-weight:500}
+</style>
+</head>
+<body>
+  <div class="menubar">
+    <span class="brand"></span>
+    <span>File</span><span>Edit</span><span>View</span><span>Radar</span>
+    <span class="clock" id="clock"></span>
+  </div>
+
+  <div class="desktop">
+    <div class="window">
+      <div class="titlebar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">Radar Potentials</span>
+      </div>
+      <div class="content">
+        <div class="radar">
+          <svg viewBox="-100 -100 200 200" aria-label="radar potentials">
+            <circle cx="0" cy="0" r="92" fill="none" stroke="rgba(120,200,255,.18)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="64" fill="none" stroke="rgba(120,200,255,.18)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="36" fill="none" stroke="rgba(120,200,255,.18)" stroke-width="1"/>
+            <circle cx="0" cy="0" r="8"  fill="none" stroke="rgba(120,200,255,.14)" stroke-width="1"/>
+            <line x1="-92" y1="0" x2="92" y2="0" stroke="rgba(120,200,255,.14)" stroke-width="1"/>
+            <line x1="0" y1="-92" x2="0" y2="92" stroke="rgba(120,200,255,.14)" stroke-width="1"/>
+            <g id="blips"></g>
+          </svg>
+          <div class="sweep"></div>
+        </div>
+        <div class="caption">potentials · <b id="count">0</b></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function render(resources){
+  const g = $('blips');
+  g.innerHTML = '';
+  const n = resources.length || 1;
+  resources.forEach((r,i)=>{
+    const angle = (i/n) * Math.PI * 2 - Math.PI / 2;
+    const radius = 36 + Math.min(r.weight || 1, 10) * 5;
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', (Math.cos(angle) * radius).toFixed(2));
+    c.setAttribute('cy', (Math.sin(angle) * radius).toFixed(2));
+    c.setAttribute('r', 2.6);
+    c.setAttribute('class', 'blip');
+    const t = document.createElementNS('http://www.w3.org/2000/svg','title');
+    t.textContent = r.name;
+    c.appendChild(t);
+    g.appendChild(c);
+  });
+  $('count').textContent = resources.length;
+}
+
+fetch('resources.json')
+  .then(r => r.json())
+  .then(d => render(d.resources || []))
+  .catch(() => render([]));
+
+function tick(){
+  $('clock').textContent =
+    new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+tick();
+setInterval(tick, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+name: radar
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: build dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          cp dashboard.html dist/index.html
+          gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" \
+            --jq '{resources: [.tree[] | select(.type=="blob")
+                    | {name:.path,
+                       weight:(((.size // 1000) / 1000) | floor | if .<1 then 1 else . end)}]}' \
+            > dist/resources.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radar-dashboard
+          path: dist/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
