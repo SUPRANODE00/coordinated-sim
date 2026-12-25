@@ -1,0 +1,18 @@
+{
+  "model": "glassmac-motherboard-v1",
+  "repository": "private",
+  "buses": [
+    { "id": "cpu-bus", "nodes": ["cpu-0","cache-l2","npu-0"], "state": "nominal" },
+    { "id": "memory-bus", "nodes": ["ram-0","ram-1","mmu"], "state": "nominal" },
+    { "id": "rf-sim-bus", "nodes": ["rf-sim-0","antenna-sim-a","radiator-sim-b"], "state": "symbolic" },
+    { "id": "ble-sim-bus", "nodes": ["ble-sim-0","gatt-mock"], "state": "artifact-only" },
+    { "id": "mesh-bus", "nodes": ["mesh-node-0","mesh-node-1","carrier-mock"], "state": "simulated" },
+    { "id": "alife-irq-bus", "nodes": ["irq-controller","episodic-trace","ki-blast-emitter"], "state": "ready" }
+  ],
+  "circuits": [
+    { "id": "radar-ic", "pins": ["clk","sweep","blip-in","irq-out"], "route": "desktop/radar" },
+    { "id": "glassmac-board", "pins": ["display","input","audio-mock","storage"], "route": "os/desktop" },
+    { "id": "admin-gate", "pins": ["crypto-pw","camera-face","webauthn-opt"], "route": "os/security" }
+  ],
+  "notes": "Symbolic topology for the GlassMac emulator; hardware nodes are represented in the repository model and UI only."
+}

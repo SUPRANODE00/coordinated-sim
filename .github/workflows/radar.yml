@@ -22,7 +22,24 @@ jobs:
           cp dashboard.html dist/index.html
           cp kiblast-schema.json dist/kiblast-schema.json
           cp mario_fire_grid.html dist/mario_fire_grid.html
-          cp mario_fire_grid.html dist/mario_fire_grid.html
+          cp hardware-map.json dist/hardware-map.json
+          cp identifiers.json dist/identifiers.json
+          cp discovery.json dist/discovery.json
+          cp guild.json dist/guild.json
+          cp interface.json dist/interface.json
+          cp polarity-engine.json dist/polarity-engine.json
+          cp jammer-sim.json dist/jammer-sim.json
+          cp router-agent.json dist/router-agent.json
+          if [ -f wallpaper.jpg ]; then cp wallpaper.jpg dist/wallpaper.jpg; fi
+          cp hardware-map.json dist/hardware-map.json
+          cp identifiers.json dist/identifiers.json
+          cp discovery.json dist/discovery.json
+          cp guild.json dist/guild.json
+          cp interface.json dist/interface.json
+          cp polarity-engine.json dist/polarity-engine.json
+          cp jammer-sim.json dist/jammer-sim.json
+          cp router-agent.json dist/router-agent.json
+          if [ -f wallpaper.jpg ]; then cp wallpaper.jpg dist/wallpaper.jpg; fi
           gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" \
             --jq '{resources: [.tree[] | select(.type=="blob")
                     | {name:.path,

@@ -1,0 +1,14 @@
+{
+  "name": "GlassMac public discovery",
+  "namespace": "gm",
+  "published_at": "static",
+  "endpoints": [
+    { "id": "gm://discovery/self",    "path": "discovery.json",       "kind": "manifest" },
+    { "id": "gm://desktop/radar",     "path": "index.html",           "kind": "ui"       },
+    { "id": "gm://desktop/platformer","path": "mario_fire_grid.html", "kind": "ui"       },
+    { "id": "gm://schema/kiblast",    "path": "kiblast-schema.json",  "kind": "schema"   },
+    { "id": "gm://model/hardware",    "path": "hardware-map.json",    "kind": "topology" }
+  ],
+  "visibility": "public",
+  "guild_required": false
+}

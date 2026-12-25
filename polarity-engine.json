@@ -1,0 +1,22 @@
+{
+  "id": "gm://engine/polarity",
+  "mode": "simulation",
+  "compartments": [
+    { "id": "c1", "host": "gm://host/primary",   "polarity": "+1", "neighbors": ["c2"] },
+    { "id": "c2", "host": "gm://host/antipodal", "polarity": "-1", "neighbors": ["c1"] }
+  ],
+  "inversion": {
+    "trigger": "tick_parity",
+    "formula": "polarity' = polarity * (-1)^(seq % 2)",
+    "cooldown_ticks": 4,
+    "scope": ["c1","c2"]
+  },
+  "union_rule": {
+    "type": "xor",
+    "note": "compartment union alternates polarity when either member inverts"
+  },
+  "emitted_state": {
+    "schema": "gm://iface/host-source#payload",
+    "fields": ["compartment_id","polarity","seq"]
+  }
+}

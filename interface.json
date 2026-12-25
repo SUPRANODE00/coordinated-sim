@@ -1,0 +1,30 @@
+{
+  "id": "gm://iface/host-source",
+  "version": "1.0.0",
+  "transport": "artifact+localstorage",
+  "envelope": {
+    "required": ["src","dst","op","seq","payload"],
+    "fields": {
+      "src":     { "type": "host_id", "example": "gm://host/primary" },
+      "dst":     { "type": "host_id", "example": "gm://host/antipodal" },
+      "op":      { "type": "enum",    "values": ["hello","offer","accept","tick","intercept","jam","island"] },
+      "seq":     { "type": "uint32",  "example": 1 },
+      "payload": { "type": "object" }
+    }
+  },
+  "ops": {
+    "hello":     { "reply": "offer",  "note": "identity exchange between hosts" },
+    "offer":     { "reply": "accept", "note": "resource handshake between player-module and host-source" },
+    "accept":    { "reply": "tick",   "note": "lock-in step" },
+    "tick":      { "reply": "tick",   "note": "heartbeat" },
+    "intercept": { "reply": "tick",   "note": "log-capture request; recorded locally only" },
+    "jam":       { "reply": "tick",   "note": "resilience-test injection; simulated loss/delay" },
+    "island":    { "reply": "tick",   "note": "isolation policy for compartmented host" }
+  },
+  "player_module_fields": {
+    "module_id": { "type": "string", "example": "gm://player/p0" },
+    "host_id":   { "type": "string", "example": "gm://host/primary" },
+    "polarity":  { "type": "enum",   "values": ["+1","-1"] },
+    "ki_frame":  { "type": "string", "example": "0xFADCAD96" }
+  }
+}

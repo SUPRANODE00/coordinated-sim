@@ -1,0 +1,16 @@
+{
+  "id": "gm://sim/jammer",
+  "mode": "simulation",
+  "note": "Test profile only. Injects artificial loss/delay metrics into the local simulation event stream. No RF, no external network effects.",
+  "profiles": [
+    { "name": "mobilization", "kind": "activation",      "targets": ["gm://host/primary","gm://host/antipodal"],     "effect": { "tick_delay_ms": 0,   "loss_pct": 0  } },
+    { "name": "intercept",    "kind": "event-capture",   "targets": ["gm://desktop/radar","gm://desktop/platformer"], "effect": { "log_to": "localStorage:gm_intercept_log" } },
+    { "name": "jam",          "kind": "resilience-test", "targets": ["gm://sim/router-agent"],                         "effect": { "tick_delay_ms": 120, "loss_pct": 12 } },
+    { "name": "islanding",    "kind": "isolation",       "targets": ["gm://host/antipodal"],                           "effect": { "isolate_ticks": 8 } }
+  ],
+  "bounds": {
+    "max_tick_delay_ms": 500,
+    "max_loss_pct": 25,
+    "max_isolate_ticks": 32
+  }
+}

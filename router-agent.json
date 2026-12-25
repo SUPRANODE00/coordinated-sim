@@ -1,0 +1,21 @@
+{
+  "id": "gm://sim/router-agent",
+  "mode": "simulation",
+  "note": "Simulated routing policy for the in-page mesh. Does not touch real routers, BLE radios, or host network interfaces.",
+  "agent": {
+    "tick_ms": 1000,
+    "routes": [
+      { "from": "gm://host/primary",   "to": "gm://host/antipodal", "cost": 1, "via": "compartment-union" },
+      { "from": "gm://host/antipodal", "to": "gm://host/primary",   "cost": 1, "via": "compartment-union" }
+    ]
+  },
+  "policy": {
+    "island_rule": "if islanding profile active, drop outgoing routes from target host for isolate_ticks",
+    "jam_rule": "if jam profile active, add artificial tick_delay_ms and loss_pct to route costs",
+    "intercept_rule": "if intercept profile active, mirror every routed envelope into gm_intercept_log"
+  },
+  "state_keys": {
+    "route_table":   "localStorage:gm_route_table",
+    "intercept_log": "localStorage:gm_intercept_log"
+  }
+}

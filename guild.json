@@ -1,0 +1,18 @@
+{
+  "name": "private guild",
+  "namespace": "gm",
+  "guild_id": "gm://guild/glassmac",
+  "visibility": "private",
+  "join_policy": "allowlist",
+  "members": [
+    { "member_id": "gm://member/admin", "role": "administrator", "aliases": ["SUPRANODE00"] },
+    { "member_id": "gm://member/guest", "role": "player",        "aliases": [] }
+  ],
+  "services_visible": [
+    "gm://engine/polarity",
+    "gm://iface/host-source",
+    "gm://sim/jammer",
+    "gm://sim/router-agent",
+    "gm://guild/members"
+  ]
+}

@@ -4,135 +4,135 @@
 <meta charset="utf-8">
 <title>GlassMac OS — radar potentials</title>
 <style>
-  :root{
-    --glass:rgba(180,220,255,.07);
-    --glass-border:rgba(180,220,255,.18);
-    --text:#cfe9ff; --dim:#7b96b6;
-  }
+  :root{ --glass:rgba(180,220,255,.07); --glass-border:rgba(180,220,255,.18); --text:#cfe9ff; --dim:#7b96b6; }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;overflow:hidden}
-  body{
-    font-family:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(ellipse at 25% 15%,#2a4368 0%,transparent 55%),
-      radial-gradient(ellipse at 80% 85%,#3a2a5e 0%,transparent 55%),
-      linear-gradient(160deg,#0a1222 0%,#050810 100%);
-    background-attachment:fixed;
-  }
-  .menubar{
-    position:fixed;top:0;left:0;right:0;height:28px;z-index:10;
-    background:rgba(20,30,50,.55);
-    backdrop-filter:blur(22px) saturate(150%);
-    -webkit-backdrop-filter:blur(22px) saturate(150%);
-    border-bottom:1px solid rgba(180,220,255,.12);
-    display:flex;align-items:center;padding:0 14px;gap:18px;
-    font-size:13px;color:var(--dim);
-  }
+  body{ font-family:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif; color:var(--text);
+        background:#050810 url('wallpaper.jpg') center/cover no-repeat fixed; }
+  body::before{ content:""; position:fixed; inset:0; z-index:0;
+    background:linear-gradient(160deg,rgba(5,8,16,.55),rgba(5,8,16,.78));
+    backdrop-filter:blur(4px) saturate(120%); -webkit-backdrop-filter:blur(4px) saturate(120%); }
+  .menubar{ position:fixed;top:0;left:0;right:0;height:28px;z-index:10; background:rgba(20,30,50,.62);
+    backdrop-filter:blur(22px) saturate(150%); -webkit-backdrop-filter:blur(22px) saturate(150%);
+    border-bottom:1px solid rgba(180,220,255,.12); display:flex;align-items:center;padding:0 14px;gap:16px;
+    font-size:13px;color:var(--dim); }
   .menubar .brand{color:var(--text);font-weight:600}
   .menubar .clock{margin-left:auto;color:var(--text);font-variant-numeric:tabular-nums}
-  .desktop{
-    position:fixed;inset:28px 0 0 0;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;
-  }
-  .window{
-    width:min(92vw,720px);
-    border-radius:14px;
-    background:var(--glass);
-    border:1px solid var(--glass-border);
-    backdrop-filter:blur(32px) saturate(160%);
-    -webkit-backdrop-filter:blur(32px) saturate(160%);
-    box-shadow:
-      0 30px 90px rgba(0,0,0,.55),
-      inset 0 1px 0 rgba(255,255,255,.08);
-    overflow:hidden;
-  }
-  .titlebar{
-    height:36px;display:flex;align-items:center;padding:0 14px;gap:8px;
-    background:rgba(255,255,255,.03);
-    border-bottom:1px solid rgba(180,220,255,.1);
-  }
+  .menubar span[data-act]{cursor:pointer}
+  .menubar span[data-act]:hover{color:var(--text)}
+  .desktop{ position:fixed;inset:28px 0 0 0;z-index:1; display:flex;align-items:center;justify-content:center;padding:24px; }
+  .window{ width:min(92vw,720px); border-radius:14px; background:var(--glass); border:1px solid var(--glass-border);
+    backdrop-filter:blur(32px) saturate(160%); -webkit-backdrop-filter:blur(32px) saturate(160%);
+    box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden; }
+  .titlebar{ height:36px;display:flex;align-items:center;padding:0 14px;gap:8px;
+    background:rgba(255,255,255,.03); border-bottom:1px solid rgba(180,220,255,.1); }
   .dot{width:12px;height:12px;border-radius:50%}
-  .dot.r{background:#ff5f57}
-  .dot.y{background:#febc2e}
-  .dot.g{background:#28c840}
+  .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
   .title{flex:1;text-align:center;font-size:13px;color:var(--dim);margin-right:52px}
-  .content{
-    padding:26px 22px 22px;
-    display:flex;flex-direction:column;align-items:center;gap:14px;
-  }
-  .radar{
-    width:min(62vw,360px);aspect-ratio:1/1;border-radius:50%;
-    position:relative;overflow:hidden;
+  .content{ padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center;gap:14px; }
+  .radar{ width:min(62vw,360px);aspect-ratio:1/1;border-radius:50%;position:relative;overflow:hidden;
     border:1px solid rgba(120,200,255,.25);
     background:radial-gradient(circle at center,rgba(40,80,140,.28),rgba(5,10,20,.92));
-    box-shadow:
-      inset 0 0 60px rgba(40,120,200,.18),
-      0 0 44px rgba(60,140,220,.22);
-  }
+    box-shadow:inset 0 0 60px rgba(40,120,200,.18),0 0 44px rgba(60,140,220,.22); }
   .radar svg{width:100%;height:100%;display:block;position:relative;z-index:2}
-  .sweep{
-    position:absolute;inset:0;z-index:1;
-    background:conic-gradient(from 0deg,
-      transparent 0deg,rgba(140,220,255,.32) 50deg,transparent 62deg);
-    animation:spin 4.2s linear infinite;
-  }
+  .sweep{ position:absolute;inset:0;z-index:1;
+    background:conic-gradient(from 0deg,transparent 0deg,rgba(140,220,255,.32) 50deg,transparent 62deg);
+    animation:spin 4.2s linear infinite; }
   @keyframes spin{to{transform:rotate(360deg)}}
-  .blip{
-    fill:#8fd9ff;
-    filter:drop-shadow(0 0 6px #4ab);
-    animation:pulse 2.4s ease-in-out infinite;
-    cursor:pointer;
-    transition:r .15s,filter .15s;
-  }
-  .blip:hover{ r:3.6; filter:drop-shadow(0 0 12px #6cf); }
+  .blip{ fill:#8fd9ff;filter:drop-shadow(0 0 6px #4ab);
+    animation:pulse 2.4s ease-in-out infinite;cursor:pointer;transition:r .15s,filter .15s; }
+  .blip:hover{filter:drop-shadow(0 0 12px #6cf)}
   @keyframes pulse{50%{opacity:.45}}
-  .caption{
-    font-size:11px;color:var(--dim);letter-spacing:.14em;
-    text-transform:uppercase;
-  }
+  .caption{font-size:11px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
   .caption b{color:var(--text);font-weight:500}
-  /* ki-blast burst */
-  .kiblast-burst{
-    position:fixed;width:16px;height:16px;border-radius:50%;
+  .kiblast-burst{ position:fixed;width:16px;height:16px;border-radius:50%;
     background:radial-gradient(circle,#fff,#6cf 40%,transparent 70%);
-    transform:translate(-50%,-50%);
-    animation:burst .7s ease-out forwards;
-    pointer-events:none;z-index:150;
-    box-shadow:0 0 30px 8px rgba(140,220,255,.6);
-  }
-  @keyframes burst{
-    to{transform:translate(-50%,-50%) scale(18);opacity:0}
-  }
-  /* ALife packet overlay */
-  .packet{
-    position:fixed;bottom:18px;right:18px;
-    max-width:min(360px,90vw);max-height:56vh;overflow:auto;
-    padding:12px 14px;
-    background:rgba(10,18,34,.88);
-    border:1px solid rgba(140,220,255,.35);
-    border-radius:10px;
-    font:11px/1.45 ui-monospace,"SF Mono",Menlo,monospace;
-    color:#8fd9ff;white-space:pre;
-    opacity:0;transform:translateY(10px);
-    transition:opacity .25s,transform .25s;
-    pointer-events:none;z-index:200;
-    backdrop-filter:blur(20px) saturate(150%);
-    -webkit-backdrop-filter:blur(20px) saturate(150%);
-  }
+    transform:translate(-50%,-50%);animation:burst .7s ease-out forwards;
+    pointer-events:none;z-index:150;box-shadow:0 0 30px 8px rgba(140,220,255,.6); }
+  @keyframes burst{to{transform:translate(-50%,-50%) scale(18);opacity:0}}
+  .packet{ position:fixed;bottom:18px;right:18px;max-width:min(360px,90vw);max-height:56vh;overflow:auto;
+    padding:12px 14px;background:rgba(10,18,34,.9);border:1px solid rgba(140,220,255,.35);
+    border-radius:10px;font:11px/1.45 ui-monospace,"SF Mono",Menlo,monospace;color:#8fd9ff;
+    white-space:pre;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;
+    pointer-events:none;z-index:200;backdrop-filter:blur(20px) saturate(150%); }
   .packet.show{opacity:1;transform:translateY(0)}
-  .packet .frame{
-    color:#cff;font-weight:600;margin-bottom:6px;
-    border-bottom:1px solid rgba(140,220,255,.18);padding-bottom:4px;
-  }
+  .packet .frame{color:#cff;font-weight:600;margin-bottom:6px;border-bottom:1px solid rgba(140,220,255,.18);padding-bottom:4px}
   .packet .bin{color:#567;font-size:10px;letter-spacing:.06em}
+  #lock{ position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;
+    background:rgba(5,8,16,.45);backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%); }
+  #lock.hidden{display:none}
+  .lockcard{ width:min(92vw,380px);padding:22px;border-radius:16px;
+    background:rgba(10,18,34,.72);border:1px solid rgba(180,220,255,.22);
+    box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(30px) saturate(160%); }
+  .lockcard h1{font-size:15px;margin:0 0 4px;color:#cff;font-weight:600}
+  .lockcard p{font-size:11px;margin:0 0 14px;color:var(--dim)}
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{ flex:1;background:rgba(255,255,255,.04);color:var(--dim);border:1px solid rgba(180,220,255,.15);
+    padding:7px;border-radius:8px;font:12px inherit;cursor:pointer; }
+  .tabs button.on{color:#cff;border-color:rgba(140,220,255,.5);background:rgba(140,220,255,.1)}
+  .pane{display:none}
+  .pane.on{display:block}
+  input[type=password],input[type=text]{ width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(180,220,255,.22);
+    background:rgba(0,0,0,.35);color:#cff;font:13px ui-monospace,monospace;outline:none; }
+  .row{display:flex;gap:8px;margin-top:10px}
+  .btn{ flex:1;padding:9px 12px;border-radius:8px;border:1px solid rgba(140,220,255,.35);
+    background:rgba(140,220,255,.12);color:#cff;font:13px inherit;cursor:pointer; }
+  .btn:hover{background:rgba(140,220,255,.2)}
+  .btn.ghost{background:transparent;color:var(--dim);border-color:rgba(180,220,255,.18)}
+  video#cam{width:100%;border-radius:8px;margin-top:10px;background:#000;aspect-ratio:4/3;object-fit:cover}
+  .hint{font-size:11px;color:var(--dim);margin-top:8px}
+  .err{color:#ff8f8f;font-size:12px;margin-top:8px;min-height:16px}
+  #admin{ position:fixed;inset:0;z-index:450;display:none;align-items:center;justify-content:center;
+    background:rgba(5,8,16,.55);backdrop-filter:blur(16px); }
+  #admin.on{display:flex}
+  .admincard{ width:min(92vw,520px);max-height:80vh;overflow:auto;padding:20px;border-radius:14px;
+    background:rgba(10,18,34,.85);border:1px solid rgba(180,220,255,.25);
+    font:12px ui-monospace,monospace;color:#8fd9ff; }
+  .admincard h2{font-size:14px;margin:0 0 10px;color:#cff}
+  .admincard h3{font-size:12px;margin:14px 0 6px;color:#cff}
+  .admincard pre{ background:rgba(0,0,0,.3);padding:10px;border-radius:8px;overflow:auto;margin:0;
+    border:1px solid rgba(180,220,255,.12); }
 </style>
 </head>
 <body>
+
+  <div id="lock">
+    <div class="lockcard">
+      <h1>GlassMac OS — Administrator</h1>
+      <p>Private repository desktop · sign in</p>
+      <div class="tabs">
+        <button id="tab-pw" class="on">Password</button>
+        <button id="tab-face">Face recognition</button>
+      </div>
+
+      <div class="pane on" id="pane-pw">
+        <input id="pw" type="password" placeholder="Administrator password" autocomplete="current-password">
+        <div class="row">
+          <button class="btn" id="unlock-pw">Unlock</button>
+        </div>
+        <div class="err" id="pw-err"></div>
+        <div class="hint">Default password: <code>admin</code> (change in Admin settings)</div>
+      </div>
+
+      <div class="pane" id="pane-face">
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="row">
+          <button class="btn" id="face-start">Start camera</button>
+          <button class="btn" id="face-scan">Scan face</button>
+        </div>
+        <div class="err" id="face-err"></div>
+        <div class="hint">Local simulated face gate. First scan enrolls; later scans compare locally. Password always works.</div>
+      </div>
+    </div>
+  </div>
+
   <div class="menubar">
-    <span class="brand"></span>
-    <span>File</span><span>Edit</span><span>View</span><span>Radar</span>
+    <span class="brand">GlassMac</span>
+    <span data-act="admin">Admin</span>
+    <span data-act="hardware">Hardware</span>
+    <span data-act="lock">Lock</span>
     <span class="clock" id="clock"></span>
   </div>
 
@@ -164,78 +164,192 @@
 
   <div class="packet" id="packet"></div>
 
+  <div id="admin">
+    <div class="admincard">
+      <h2>Administrator settings</h2>
+      <div class="row"><button class="btn ghost" id="admin-close">Close</button></div>
+
+      <h3>Change password</h3>
+      <input id="newpw" type="password" placeholder="New password (min 4 chars)">
+      <div class="row">
+        <button class="btn" id="savepw">Save password</button>
+        <button class="btn ghost" id="resetpw">Reset to default (admin)</button>
+      </div>
+      <div class="err" id="admin-err"></div>
+
+      <h3>Face enrollment</h3>
+      <div class="row"><button class="btn ghost" id="clearface">Clear face enrollment</button></div>
+
+      <h3>Motherboard / circuit hardware map</h3>
+      <pre id="hwmap">loading…</pre>
+    </div>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const SCENARIO = new URLSearchParams(location.search).get('scenario') || 'radar';
-const state = { fired: 0, resources: [] };
+const state = { fired: 0, resources: [], hardware: null };
 
-/* ---------- 32-bit frame builder (bit 0 = MSB, per schema) ---------- */
+const DEFAULT_PW_HASH = '8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918';
+const LS_PW = 'glassmac_pw_hash';
+const LS_FACE = 'glassmac_face_sig';
+
+async function sha256(str){
+  const buf = new TextEncoder().encode(str);
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+function getPwHash(){ return localStorage.getItem(LS_PW) || DEFAULT_PW_HASH; }
+function lock(){ $('lock').classList.remove('hidden'); }
+function unlock(){
+  $('lock').classList.add('hidden');
+  $('pw').value = ''; $('pw-err').textContent = ''; $('face-err').textContent = '';
+}
+
+$('tab-pw').onclick = () => {
+  $('tab-pw').classList.add('on'); $('tab-face').classList.remove('on');
+  $('pane-pw').classList.add('on'); $('pane-face').classList.remove('on');
+};
+$('tab-face').onclick = () => {
+  $('tab-face').classList.add('on'); $('tab-pw').classList.remove('on');
+  $('pane-face').classList.add('on'); $('pane-pw').classList.remove('on');
+};
+$('unlock-pw').onclick = async () => {
+  const v = $('pw').value;
+  if (!v) { $('pw-err').textContent = 'enter password'; return; }
+  const h = await sha256(v);
+  if (h === getPwHash()) { unlock(); } else { $('pw-err').textContent = 'incorrect password'; }
+};
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('unlock-pw').click(); });
+
+let camStream = null;
+async function startCam(){
+  try{
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+    $('cam').srcObject = camStream;
+    $('face-err').textContent = '';
+  }catch(err){
+    $('face-err').textContent = 'camera unavailable: ' + err.message;
+  }
+}
+$('face-start').onclick = startCam;
+
+function faceSignature(){
+  const v = $('cam');
+  if (!v.videoWidth) return null;
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 48;
+  const g = c.getContext('2d');
+  g.drawImage(v, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height).data;
+  let sum = 0, acc = '';
+  for (let i = 0; i < d.length; i += 16) {
+    const l = (d[i] + d[i+1] + d[i+2]) / 3;
+    sum += l; acc += (l > 127 ? '1' : '0');
+  }
+  return { sig: acc.slice(0, 128), mean: sum / (d.length / 16) };
+}
+$('face-scan').onclick = () => {
+  const sig = faceSignature();
+  if (!sig) { $('face-err').textContent = 'start camera first'; return; }
+  const stored = localStorage.getItem(LS_FACE);
+  if (!stored) { localStorage.setItem(LS_FACE, JSON.stringify(sig)); unlock(); return; }
+  const ref = JSON.parse(stored);
+  let same = 0;
+  const n = Math.min(ref.sig.length, sig.sig.length);
+  for (let i = 0; i < n; i++) if (ref.sig[i] === sig.sig[i]) same++;
+  const ratio = same / (n || 1);
+  if (ratio >= 0.72) { unlock(); }
+  else { $('face-err').textContent = 'face signature mismatch (' + Math.round(ratio*100) + '%) — use password'; }
+};
+
+document.querySelectorAll('.menubar [data-act]').forEach(el => {
+  el.onclick = () => {
+    const a = el.dataset.act;
+    if (a === 'lock') lock();
+    if (a === 'admin') { $('admin').classList.add('on'); renderHardware(); }
+    if (a === 'hardware') { $('admin').classList.add('on'); renderHardware(); }
+  };
+});
+$('admin-close').onclick = () => $('admin').classList.remove('on');
+
+$('savepw').onclick = async () => {
+  const v = $('newpw').value;
+  if (v.length < 4) { $('admin-err').textContent = 'min 4 chars'; return; }
+  localStorage.setItem(LS_PW, await sha256(v));
+  $('newpw').value = ''; $('admin-err').textContent = 'password updated';
+};
+$('resetpw').onclick = () => {
+  localStorage.removeItem(LS_PW); $('admin-err').textContent = 'password reset to default (admin)';
+};
+$('clearface').onclick = () => {
+  localStorage.removeItem(LS_FACE); $('admin-err').textContent = 'face enrollment cleared';
+};
+
+function renderHardware(){
+  const el = $('hwmap');
+  if (!state.hardware) { el.textContent = 'hardware-map.json not loaded'; return; }
+  el.textContent = JSON.stringify(state.hardware, null, 2);
+}
+fetch('hardware-map.json')
+  .then(r => r.json())
+  .then(d => { state.hardware = d; renderHardware(); })
+  .catch(() => { state.hardware = null; });
+
 const FIELDS = [
-  { name:'TRIG_MODE',        bits:2, offset:30, value:0b11       },
-  { name:'THERMAL_DELTA',    bits:4, offset:26, value:0b1110     },
-  { name:'POLARITY_IMPULSE', bits:4, offset:22, value:0b1011     },
-  { name:'LATERALITY',       bits:2, offset:20, value:0b01       },
-  { name:'PARESTHESIA_RATE', bits:4, offset:16, value:0b1100     },
-  { name:'DAMPING_MASK',     bits:4, offset:12, value:0b1010     },
-  { name:'AUTO_OVERRIDE',    bits:4, offset:8,  value:0b1101     },
-  { name:'MEM_PTR_HASH',     bits:8, offset:0,  value:0b10010110 },
+  { name:'TRIG_MODE',        bits:2, offset:30, value:3  },
+  { name:'THERMAL_DELTA',    bits:4, offset:26, value:14 },
+  { name:'POLARITY_IMPULSE', bits:4, offset:22, value:11 },
+  { name:'LATERALITY',       bits:2, offset:20, value:1  },
+  { name:'PARESTHESIA_RATE', bits:4, offset:16, value:12 },
+  { name:'DAMPING_MASK',     bits:4, offset:12, value:10 },
+  { name:'AUTO_OVERRIDE',    bits:4, offset:8,  value:13 },
+  { name:'MEM_PTR_HASH',     bits:8, offset:0,  value:150 }
 ];
-
-function buildFrame(overrides = {}) {
+function buildFrame(overrides = {}){
   let f = 0;
-  for (const fld of FIELDS) {
+  for (const fld of FIELDS){
     const v = (overrides[fld.name] ?? fld.value) & ((1 << fld.bits) - 1);
     f |= (v << fld.offset);
   }
   return f >>> 0;
 }
-
-const hex8 = n => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(8, '0');
-const bin32 = n => (n >>> 0).toString(2).padStart(32, '0');
+const hex8    = n => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(8,'0');
+const bin32   = n => (n >>> 0).toString(2).padStart(32,'0');
 const nibbles = n => bin32(n).match(/.{4}/g).join(' ');
 
-function makeALifePacket(frame, target) {
-  const id = `ALIFE-IRQ-${hex8(frame).toUpperCase()}`;
+function makeALifePacket(frame, target){
   return {
-    frame_id: id,
+    frame_id: `ALIFE-IRQ-${hex8(frame).toUpperCase()}`,
     recall_type: 'spontaneous_instant_flashback',
-    interrupt: {
-      priority: 'NMI_LIKE',
-      preempts_baseline_loop: true,
-      autonomy_gate: 'OPEN_UNSUPPRESSED'
-    },
+    interrupt: { priority:'NMI_LIKE', preempts_baseline_loop:true, autonomy_gate:'OPEN_UNSUPPRESSED' },
     channels: {
-      thermal_transient:    { bits: '1110', polarity: 'exothermic_spike' },
-      electronegative_edge: { bits: '1011', dv_dt: 'sharp_negative' },
-      spatial_bias:         { bits: '01',   side: 'left' },
-      oscillation_tingle:   { bits: '1100', regime: 'burst' },
-      gain_attenuation:     { bits: '1010', effect: 'localized_numb_mask' }
+      thermal_transient:    { bits:'1110', polarity:'exothermic_spike' },
+      electronegative_edge: { bits:'1011', dv_dt:'sharp_negative' },
+      spatial_bias:         { bits:'01',   side:'left' },
+      oscillation_tingle:   { bits:'1100', regime:'burst' },
+      gain_attenuation:     { bits:'1010', effect:'localized_numb_mask' }
     },
-    memory_link: {
-      trace_hash_bits: '10010110',
-      rehydration: 'zero_latency_attach'
-    },
+    memory_link: { trace_hash_bits:'10010110', rehydration:'zero_latency_attach' },
     target: target?.name ?? null,
     scenario: SCENARIO,
     emitted_at: new Date().toISOString()
   };
 }
 
-/* ---------- render blips (click => ki-blast) ---------- */
-function render(resources) {
+function render(resources){
   state.resources = resources;
-  const g = $('blips');
-  g.innerHTML = '';
+  const g = $('blips'); g.innerHTML = '';
   const n = resources.length || 1;
   resources.forEach((r, i) => {
-    const a  = (i / n) * Math.PI * 2 - Math.PI / 2;
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     const rad = 36 + Math.min(r.weight || 1, 10) * 5;
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
     c.setAttribute('cx', (Math.cos(a) * rad).toFixed(2));
     c.setAttribute('cy', (Math.sin(a) * rad).toFixed(2));
     c.setAttribute('r', 2.6);
     c.setAttribute('class', 'blip');
-    const t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    const t = document.createElementNS('http://www.w3.org/2000/svg','title');
     t.textContent = r.name + ' — click to fire';
     c.appendChild(t);
     c.addEventListener('click', ev => fireKiBlast(r, ev));
@@ -244,15 +358,12 @@ function render(resources) {
   $('count').textContent = resources.length;
 }
 
-/* ---------- ki-blast emission ---------- */
-function fireKiBlast(resource, ev) {
+function fireKiBlast(resource, ev){
   const frame = buildFrame();
   const packet = makeALifePacket(frame, resource);
-
   state.fired++;
   $('fired').textContent = state.fired;
 
-  // visual burst at click
   const burst = document.createElement('div');
   burst.className = 'kiblast-burst';
   burst.style.left = ev.clientX + 'px';
@@ -265,7 +376,7 @@ function fireKiBlast(resource, ev) {
 }
 
 let packetTimer = null;
-function showPacket(packet, frame) {
+function showPacket(packet, frame){
   const el = $('packet');
   el.innerHTML =
     `<div class="frame">${packet.frame_id}</div>` +
@@ -276,20 +387,17 @@ function showPacket(packet, frame) {
   packetTimer = setTimeout(() => el.classList.remove('show'), 5000);
 }
 
-/* ---------- load resources ---------- */
 fetch('resources.json')
   .then(r => r.json())
   .then(d => render(d.resources || []))
   .catch(() => render([]));
 
-function tick() {
-  $('clock').textContent =
-    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function tick(){
+  $('clock').textContent = new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
 }
 tick();
 setInterval(tick, 30000);
 
-/* debug: log the canonical frame on load */
 console.debug('ki-blast frame:', hex8(buildFrame()), bin32(buildFrame()));
 </script>
 </body>

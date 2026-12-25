@@ -1,0 +1,30 @@
+{
+  "namespace": "gm",
+  "version": "1.0.0",
+  "scheme": "gm://<category>/<name>",
+  "services": [
+    { "id": "gm://desktop/radar",      "asset": "index.html",            "role": "visualization",  "visibility": "public" },
+    { "id": "gm://desktop/platformer", "asset": "mario_fire_grid.html",  "role": "player-module",  "visibility": "public" },
+    { "id": "gm://schema/kiblast",     "asset": "kiblast-schema.json",   "role": "schema",         "visibility": "public" },
+    { "id": "gm://model/hardware",     "asset": "hardware-map.json",     "role": "topology",       "visibility": "public" },
+    { "id": "gm://engine/polarity",    "asset": "polarity-engine.json",  "role": "engine",         "visibility": "guild"  },
+    { "id": "gm://iface/host-source",  "asset": "interface.json",        "role": "protocol",       "visibility": "guild"  },
+    { "id": "gm://sim/jammer",         "asset": "jammer-sim.json",       "role": "resilience-test","visibility": "guild"  },
+    { "id": "gm://sim/router-agent",   "asset": "router-agent.json",     "role": "routing-policy", "visibility": "guild"  },
+    { "id": "gm://guild/members",      "asset": "guild.json",            "role": "directory",      "visibility": "guild"  }
+  ],
+  "players": [
+    { "module_id": "gm://player/p0", "label": "P0", "palette": "red-blue",  "default_power": "standard" },
+    { "module_id": "gm://player/p1", "label": "P1", "palette": "white-red", "default_power": "fire" }
+  ],
+  "hosts": [
+    { "host_id": "gm://host/primary",   "zone": "compartment-union", "polarity": "+1" },
+    { "host_id": "gm://host/antipodal", "zone": "compartment-union", "polarity": "-1" }
+  ],
+  "scenarios": [
+    { "id": "gm://scenario/mobilize",  "kind": "activation",      "targets": ["gm://host/primary","gm://host/antipodal"] },
+    { "id": "gm://scenario/intercept", "kind": "event-capture",   "targets": ["gm://desktop/radar","gm://desktop/platformer"] },
+    { "id": "gm://scenario/jam",       "kind": "resilience-test", "targets": ["gm://sim/router-agent"] },
+    { "id": "gm://scenario/islanding", "kind": "isolation-policy","targets": ["gm://host/antipodal"] }
+  ]
+}
