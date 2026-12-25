@@ -21,6 +21,7 @@ jobs:
           mkdir -p dist
           cp dashboard.html dist/index.html
           cp kiblast-schema.json dist/kiblast-schema.json
+          cp mario_fire_grid.html dist/mario_fire_grid.html
           gh api "repos/${{ github.repository }}/git/trees/${{ github.sha }}?recursive=1" \
             --jq '{resources: [.tree[] | select(.type=="blob")
                     | {name:.path,
